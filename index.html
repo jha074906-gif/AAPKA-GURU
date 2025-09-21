@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAPKA GURU</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:linear-gradient(to right,#6A82FB,#FC5C7D);color:#333;transition:all 0.3s;}
+header{background:#fff;backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:15px 40px;position:sticky;top:0;z-index:100;box-shadow:0 3px 15px rgba(0,0,0,0.15);}
+header h1{font-size:28px;color:#2b2b2b;font-weight:bold;letter-spacing:1px;}
+nav ul{display:flex;list-style:none;}
+nav ul li{margin:0 15px;}
+nav ul li a{text-decoration:none;color:#333;font-size:18px;font-weight:500;cursor:pointer;transition:.3s;}
+nav ul li a:hover{color:#FC5C7D;}
+section{display:none;padding:60px 20px;min-height:80vh;}
+section.active{display:block;}
+.hero{background:#fff;border-radius:15px;margin:30px auto;width:90%;padding:60px 20px;box-shadow:0 8px 25px rgba(0,0,0,0.2);text-align:center;}
+.hero h2{font-size:42px;margin-bottom:20px;color:#2b2b2b;}
+.hero p{font-size:18px;color:#555;margin-bottom:30px;line-height:1.6;}
+.hero button{background:#6A82FB;color:#fff;border:none;padding:14px 40px;border-radius:30px;font-size:18px;cursor:pointer;transition:.3s;box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+.hero button:hover{background:#FC5C7D;transform:scale(1.05);}
+.form-section, .tutor-section{background:#fff;margin:30px auto;padding:40px;border-radius:15px;width:90%;max-width:500px;box-shadow:0 8px 25px rgba(0,0,0,0.15);}
+.form-section h3, .tutor-section h3{text-align:center;margin-bottom:25px;color:#2b2b2b;font-size:30px;letter-spacing:1px;}
+.form-section input, .tutor-section input{width:100%;padding:14px;margin:12px 0;border:1px solid #ddd;border-radius:10px;font-size:16px;}
+.form-section button, .tutor-section button{width:100%;padding:14px;border:none;background:#6A82FB;color:#fff;font-size:18px;border-radius:10px;cursor:pointer;margin-top:12px;transition:.3s;box-shadow:0 4px 12px rgba(0,0,0,0.15);}
+.form-section button:hover, .tutor-section button:hover{background:#FC5C7D;transform:scale(1.03);}
+.about{background:#fff;text-align:center;border-radius:15px;margin:30px auto;width:90%;padding:40px;box-shadow:0 8px 25px rgba(0,0,0,0.15);}
+.about h3{font-size:32px;color:#2b2b2b;margin-bottom:20px;letter-spacing:1px;}
+.about p{font-size:18px;color:#555;line-height:1.7;}
+footer{text-align:center;padding:25px;background:#fff;margin-top:30px;box-shadow:0 -3px 10px rgba(0,0,0,0.1);}
+footer p{color:#555;}
+.message{color:red;text-align:center;margin:12px 0;font-weight:bold;}
+#logout-btn{margin-top:15px;background:#FC5C7D;color:#fff;padding:12px 0;border-radius:10px;font-size:16px;cursor:pointer;transition:.3s;box-shadow:0 4px 12px rgba(0,0,0,0.15);}
+#logout-btn:hover{background:#6A82FB;transform:scale(1.03);}
+.tutor-card{border:1px solid #ddd;border-radius:12px;padding:15px;margin:12px 0;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+.tutor-card h4{margin-bottom:5px;color:#2b2b2b;}
+.tutor-card p{color:#555;margin:3px 0;}
+.tutor-card button{width:auto;padding:8px 20px;font-size:16px;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 AAPKA GURU</h1>
+<nav>
+<ul>
+<li><a onclick="showSection('home')">Home</a></li>
+<li><a onclick="showSection('about')">About Us</a></li>
+<li><a onclick="showSection('profile')">Profile</a></li>
+<li><a onclick="showSection('tutors')">Tutors</a></li>
+<li><a onclick="showSection('login')">Login</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- Home Section -->
+<section id="home" class="active">
+<div class="hero">
+<h2>Find the Best Tuition Teachers for Your Child</h2>
+<p>Connecting parents and qualified tutors in one place. Simple, fast, and reliable.</p>
+<button onclick="showSection('tutors')">View Tutors</button>
+</div>
+
+<div class="form-section">
+<h3>👤 Parent Sign Up</h3>
+<p class="message" id="signup-msg"></p>
+<form id="signup-form">
+<input type="text" placeholder="Full Name" id="signup-name" required>
+<input type="tel" placeholder="Mobile Number" id="signup-mobile" required>
+<input type="email" placeholder="Email Address" id="signup-email" required>
+<input type="password" placeholder="Password" id="signup-password" required>
+<button type="submit">Create Account</button>
+</form>
+</div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+<div class="about">
+<h3>🎓 About Us</h3>
+<p>Hello! I am <strong>Nikhil Jha</strong>, founder of AAPKA GURU. We provide a platform for parents to find experienced tuition teachers. Contact me at 📞 <strong>6387235672</strong> or 📧 <strong>jha074906@gmail.com</strong> for inquiries.</p>
+</div>
+</section>
+
+<!-- Profile Section -->
+<section id="profile">
+<div class="form-section">
+<h3>👤 Parent Profile</h3>
+<p class="message" id="profile-msg"></p>
+<form id="profile-form">
+<input type="text" placeholder="Full Name" id="profile-name" required>
+<input type="tel" placeholder="Mobile Number" id="profile-mobile" required>
+<input type="email" placeholder="Email Address" id="profile-email" readonly>
+<input type="password" placeholder="Password" id="profile-password" required>
+<button type="submit">Update Profile</button>
+</form>
+<button id="logout-btn" onclick="logout()">Logout</button>
+</div>
+</section>
+
+<!-- Tutors Section -->
+<section id="tutors">
+<div class="tutor-section">
+<h3>📖 Available Tutors</h3>
+<input type="text" id="tutor-search" placeholder="Search by Name or Subject">
+<div id="tutor-list"></div>
+</div>
+</section>
+
+<!-- Login Section -->
+<section id="login">
+<div class="form-section">
+<h3>🔑 Login</h3>
+<p class="message" id="login-msg"></p>
+<form id="login-form">
+<input type="email" placeholder="Email Address" id="login-email" required>
+<input type="password" placeholder="Password" id="login-password" required>
+<button type="submit">Login</button>
+</form>
+</div>
+</section>
+
+<footer>
+<p>&copy; 2025 AAPKA GURU. All Rights Reserved.</p>
+</footer>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  clearMessages();
+  if(id==='profile') loadProfile();
+  if(id==='tutors') renderTutors();
+}
+function clearMessages(){ document.querySelectorAll('.message').forEach(m=>m.textContent=''); }
+
+let currentUserEmail = null;
+function getUsers(){ return JSON.parse(localStorage.getItem('parents'))||[]; }
+function saveUsers(users){ localStorage.setItem('parents',JSON.stringify(users)); }
+
+document.getElementById('signup-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  let name=document.getElementById('signup-name').value;
+  let mobile=document.getElementById('signup-mobile').value;
+  let email=document.getElementById('signup-email').value;
+  let password=document.getElementById('signup-password').value;
+  let users=getUsers();
+  if(users.some(u=>u.email===email)){document.getElementById('signup-msg').textContent="Email already registered!"; return;}
+  users.push({name,mobile,email,password});
+  saveUsers(users);
+  document.getElementById('signup-msg').textContent="Account created! Login now.";
+  document.getElementById('signup-form').reset();
+});
+
+document.getElementById('login-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  let email=document.getElementById('login-email').value;
+  let password=document.getElementById('login-password').value;
+  let users=getUsers();
+  let user=users.find(u=>u.email===email && u.password===password);
+  if(user){currentUserEmail=email; showSection('profile');}
+  else document.getElementById('login-msg').textContent="Invalid email or password!";
+});
+
+function loadProfile(){
+  if(!currentUserEmail) return;
+  let users=getUsers();
+  let u=users.find(x=>x.email===currentUserEmail);
+  document.getElementById('profile-name').value=u.name;
+  document.getElementById('profile-mobile').value=u.mobile;
+  document.getElementById('profile-email').value=u.email;
+  document.getElementById('profile-password').value=u.password;
+}
+
+document.getElementById('profile-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  if(!currentUserEmail) return;
+  let users=getUsers();
+  let i=users.findIndex(u=>u.email===currentUserEmail);
+  users[i].name=document.getElementById('profile-name').value;
+  users[i].mobile=document.getElementById('profile-mobile').value;
+  users[i].password=document.getElementById('profile-password').value;
+  saveUsers(users);
+  document.getElementById('profile-msg').textContent="Profile updated!";
+});
+
+function logout(){currentUserEmail=null; showSection('home'); alert("Logged out.");}
+
+// Tutors
+const tutors=[
+  {name:"Rohit Sharma",subject:"Maths",experience:"5 years"},
+  {name:"Priya Singh",subject:"Physics",experience:"4 years"},
+  {name:"Ankit Verma",subject:"Chemistry",experience:"6 years"},
+  {name:"Sneha Kapoor",subject:"English",experience:"3 years"},
+  {name:"Vikram Patil",subject:"Biology",experience:"5 years"}
+];
+
+function renderTutors(){
+  const search=document.getElementById('tutor-search').value.toLowerCase();
+  const list=document.getElementById('tutor-list');
+  list.innerHTML='';
+  tutors.filter(t=>t.name.toLowerCase().includes(search)||t.subject.toLowerCase().includes(search))
+        .forEach(t=>{
+          const div=document.createElement('div');
+          div.className='tutor-card';
+          div.innerHTML=`<h4>${t.name}</h4><p>Subject: ${t.subject}</p><p>Experience: ${t.experience}</p><button onclick="requestTutor('${t.name}')">Request Tutor</button>`;
+          list.appendChild(div);
+        });
+}
+
+function requestTutor(tutorName){
+  if(!currentUserEmail){ alert("Please login first to request a tutor."); return; }
+  let requests=JSON.parse(localStorage.getItem('tutorRequests')||'[]');
+  requests.push({parent:currentUserEmail,tutor:tutorName,date:new Date().toLocaleString()});
+  localStorage.setItem('tutorRequests',JSON.stringify(requests));
+  alert(`Tutor "${tutorName}" requested successfully!`);
+}
+
+document.getElementById('tutor-search').addEventListener('input', renderTutors);
+</script>
+</body>
+</html>
